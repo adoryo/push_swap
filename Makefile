@@ -11,3 +11,29 @@
 # **************************************************************************** #
 
 
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+SOURCE = push_swap.c push_swap_utils1.c ft_parser_swap.c
+NAME = push_swap
+LIBFT_PATH = ./libft
+LIBFT = $(LIBFT_PATH)/libft.a
+INCLUDE = -I. -I./libft
+
+all: $(NAME)
+
+$(NAME): $(LIBFT) $(SOURCE)
+	$(CC) $(SOURCE) $(INCLUDE) -L$(LIBFT_PATH) -lft -o $@
+
+$(LIBFT): FORCE
+	@make -C $(LIBFT_PATH) all
+
+clean:
+	@make -C $(LIBFT_PATH) clean
+
+
+fclean: clean
+	@rm -rf $(NAME)
+
+re: fclean all
+
+.PHONY: all clean re fclean FORCE
