@@ -12,14 +12,7 @@
 
 #include "push_swap.h"
 
-static void	ft_free(char **dest, size_t i)
-{
-	while (i > 0)
-	{
-		free(dest[--i]);
-	}
-	free(dest);
-}
+
 
 
 // static void	ft_parser(argc, argv);
@@ -58,7 +51,7 @@ int	main(int argc, char **argv)
 	// 										i++;
 	// 									}
 	// if (argc == 2)
-	// 	ft_free(argv, argc);
+	//
 
 
 }
