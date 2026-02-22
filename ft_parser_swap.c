@@ -75,7 +75,6 @@ int	*ft_argv_arrangement(char	**argv, int	nbr_of_nbr)
 			free(argv_final);
 			exit(1);
 		}
-		printf("tmp[%d] = %s\n", j, tmp[j]);
 		while (tmp[j] && (i_fin < nbr_of_nbr))
 			argv_final[i_fin++] = ft_atoi(tmp[j++]);
 		ft_free(tmp);
@@ -92,7 +91,7 @@ int	ft_double_check(int *lst_of_nbr, int nbr_of_nbr)
 
 	code_error = 0;
 	k = 0;
-	while (k < nbr_of_nbr || (code_error == 1))
+	while (k < nbr_of_nbr && (code_error == 0))
 	{
 		j = 0;
 		tmp = lst_of_nbr[k];
@@ -109,7 +108,7 @@ int	ft_double_check(int *lst_of_nbr, int nbr_of_nbr)
 	return (0);
 }
 
-void	ft_parser(int argc, char **argv)
+int	*ft_parser(int argc, char **argv)
 {
 	int		nbr_of_nbr;
 	int		i;
@@ -124,15 +123,13 @@ void	ft_parser(int argc, char **argv)
 	}
 	while(argv[i])
 		nbr_of_nbr += ft_count_nbr_arg(argv[i++], ' ');
-																			printf("nbr_of_nbr = %d\n", nbr_of_nbr);
-	ft_verif_arg_if_ok(argc, argv);// pas oublier de enlever les cas 23 131 3123 1 +2 ( donc le + devant le 2) et les double
+	ft_verif_arg_if_ok(argc, argv);
 	lst_of_nbr = ft_argv_arrangement(argv, nbr_of_nbr);
-							int j = 0;
-							while(j < nbr_of_nbr)
-							{
-								printf("lst_of_nbr[%d] = %d\n", j, lst_of_nbr[j]);
-								j++;
-							}
 	if (ft_double_check(lst_of_nbr, nbr_of_nbr) == 1)
-
+	{
+		free (lst_of_nbr);
+		write(1, "ERROR\n", 6);
+		exit (1);
+	}
+	return (lst_of_nbr);
 }

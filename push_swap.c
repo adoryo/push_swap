@@ -32,9 +32,11 @@
 
 int	main(int argc, char **argv)
 {
-	ft_parser(argc, argv);
+	int	*lst_of_nbr;
 
-
+	lst_of_nbr = ft_parser(argc, argv);
+	free(lst_of_nbr);
+	printf("\nfinif\n");
 
 
 	// if	argv = ft_split(argv[1], ' ')

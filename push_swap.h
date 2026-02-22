@@ -25,8 +25,8 @@ typedef struct s_stack_node
 
 } t_stack_node;
 
-int		ft_verif_arg_if_ok(int argc, char **argv);
-void	ft_parser(int argc, char **argv);
+void	ft_verif_arg_if_ok(int argc, char **argv);
+int		*ft_parser(int argc, char **argv);
 void	ft_free(char **ptr);
 
 
