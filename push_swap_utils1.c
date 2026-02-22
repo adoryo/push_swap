@@ -18,7 +18,7 @@ int	ft_error_check(const char *nptr)
 
 	i = 0;
 	if (!nptr[i])
-		return (1);
+		return (printf("arg vide\n"), 1);
 	printf("nptr[i] = %s\n", nptr);
 	while(nptr[i])
 	{
@@ -41,36 +41,6 @@ int	ft_error_check(const char *nptr)
 	return (0);
 }
 
-// int	ft_double_check(char **argv)
-// {
-// 	int	tmp;   														A REIMPLMENTER
-// 	int	i;
-// 	int	j;
-// 	int	code_errror;
-
-// 	code_error = 0;
-// 	i = 0;
-// 	while (argv[i])
-// 	{
-// 		j = 0;
-// 		tmp = ft_itoa(argv[i]);
-// 		while (argv[j])
-// 		{
-// 			if (argv[j++] == tmp)
-// 			{
-// 				code_error = 1;
-// 				break;
-// 			}
-// 			j++;
-// 		}
-// 		i++;
-// 	}
-// 	if (code_error == 1)
-// 	{
-// 		write(1, "ERROR\n", 6);
-// 		exit(1);
-// 	}
-// }
 
 
 int	ft_verif_arg_if_ok(int argc, char **argv)
