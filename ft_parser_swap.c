@@ -54,18 +54,34 @@ static size_t	ft_count_nbr_arg(char *s, char c)
 	return (nbr_mot);
 }
 
-char	**ft_argv_arrangement(char	**argv)
+char	**ft_argv_arrangement(char	**argv, nbr_of_nbr)
 {
 	char	**argv_final;
 	int		i;
-	int		tmp;
+	char	**tmp;
+	int		j;
+	int		i_fin;
 
+	i_fin = 0;
+	argv_final = malloc(sizeof(int) * (nbr_of_nbr + 1));
 	while (argv[i])
 	{
+		j = 0;
+		tmp = ft_split argv[i];
+		if (!tmp)
+		{
+			ft_free(tmp);
+			ft_free(argv_final);
+			exit(1);
+		}
+		while (tmp[j] && argv_final[i_fin]
+			argv_final[i_fin++] = tmp[j++];
+		ft_free(tmp);
 
 		i++;
 	}
-
+	ft_free(tmp);
+	return (argv_final)
 
 
 }
@@ -87,7 +103,7 @@ void	ft_parser(int argc, char **argv)
 		nbr_of_nbr += ft_count_nbr_arg(argv[i++], ' ');
 																			printf("nbr_of_nbr = %d\n", nbr_of_nbr);
 	ft_verif_arg_if_ok(argc, argv);// pas oublier de enlever les cas 23 131 3123 1 +2 ( donc le + devant le 2) et les double
-	//argv = ft_argv_arrangement(argv, nbr_of_nbr);
+	argv = ft_argv_arrangement(argv, nbr_of_nbr);
 
 
 }
