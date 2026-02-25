@@ -55,3 +55,11 @@ void	ft_verif_arg_if_ok(int argc, char **argv)
 		i++;
 	}
 }
+
+void	*sa(int *lst_of_nbr)
+{
+
+
+
+
+}
