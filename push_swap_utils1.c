@@ -56,10 +56,27 @@ void	ft_verif_arg_if_ok(int argc, char **argv)
 	}
 }
 
-void	*sa(int *lst_of_nbr)
+void	ft_free_struct(t_stack *lst_of_nbr)
 {
-
-
-
-
+		free (lst_of_nbr -> stack_a);
+		free (lst_of_nbr -> stack_b);
+		free (lst_of_nbr);
+		return;
 }
+
+void	ft_init_a_b(int	nbr_of_nbr, t_stack *lst_of_nbr)
+{
+	lst_of_nbr -> stack_a = (int *)malloc(sizeof(int) * (nbr_of_nbr));
+	if (!lst_of_nbr -> stack_a)
+	{
+		free(lst_of_nbr);
+		exit(1);
+	}
+	lst_of_nbr -> stack_b = (int *)malloc(sizeof(int) * (nbr_of_nbr));
+	if (!lst_of_nbr -> stack_b)
+	{
+		ft_free_struct(lst_of_nbr);
+		exit(1);
+	}
+}
+

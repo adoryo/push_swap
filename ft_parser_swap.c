@@ -54,9 +54,8 @@ static size_t	ft_count_nbr_arg(char *s, char c)
 	return (nbr_mot);
 }
 
-int	*ft_argv_arrangement(char	**argv, int	nbr_of_nbr)
+void	ft_argv_arrangement(char	**argv, int	nbr_of_nbr, t_stack *lst_of_nbr)
 {
-	int		*argv_final;
 	int		i;
 	char	**tmp;
 	int		j;
@@ -64,25 +63,28 @@ int	*ft_argv_arrangement(char	**argv, int	nbr_of_nbr)
 
 	i_fin = 0;
 	i = 1;
-	argv_final = (int *)malloc(sizeof(int) * (nbr_of_nbr));
+	ft_init_a_b(nbr_of_nbr, lst_of_nbr);
 	while (argv[i])
 	{
 		j = 0;
 		tmp = ft_split (argv[i++], ' ');
-		if (!tmp || !argv_final)
+		if (!tmp)
 		{
+			ft_free_struct(lst_of_nbr);
 			ft_free(tmp);
-			free(argv_final);
 			exit(1);
 		}
 		while (tmp[j] && (i_fin < nbr_of_nbr))
-			argv_final[i_fin++] = ft_atoi(tmp[j++]);
+		{
+			lst_of_nbr -> stack_a[i_fin] = ft_atoi(tmp[j]);
+			i_fin++;
+			j++;
+		}
 		ft_free(tmp);
 	}
-	return (argv_final);
 }
 
-int	ft_double_check(int *lst_of_nbr, int nbr_of_nbr)
+int	ft_double_check(t_stack *lst_of_nbr, int nbr_of_nbr)
 {
 	int	tmp;
 	int	j;
@@ -94,10 +96,10 @@ int	ft_double_check(int *lst_of_nbr, int nbr_of_nbr)
 	while (k < nbr_of_nbr && (code_error == 0))
 	{
 		j = 0;
-		tmp = lst_of_nbr[k];
+		tmp = lst_of_nbr -> stack_a[k];
 		while (j < nbr_of_nbr)
 		{
-			if (lst_of_nbr[j] == tmp && (j != k))
+			if (lst_of_nbr -> stack_a[j] == tmp && (j != k))
 				code_error = 1;
 			j++;
 		}
@@ -108,28 +110,27 @@ int	ft_double_check(int *lst_of_nbr, int nbr_of_nbr)
 	return (0);
 }
 
-int	*ft_parser(int argc, char **argv)
+void	ft_parser_init(int argc, char **argv, t_stack	*lst_of_nbr)
 {
-	int		nbr_of_nbr;
+	int		nbr;
 	int		i;
-	int		*lst_of_nbr;
 
 	i = 1;
-	nbr_of_nbr = 0;
+	nbr = 0;
 	if ((2 > argc ) || ( 2 == argc  && !argv[1][0]))
 	{
 		write(1, "ERROR\n", 6);
 		exit(1);
 	}
 	while(argv[i])
-		nbr_of_nbr += ft_count_nbr_arg(argv[i++], ' ');
+		nbr += ft_count_nbr_arg(argv[i++], ' ');
+	lst_of_nbr -> nbr_of_nbr = nbr;
 	ft_verif_arg_if_ok(argc, argv);
-	lst_of_nbr = ft_argv_arrangement(argv, nbr_of_nbr);
-	if (ft_double_check(lst_of_nbr, nbr_of_nbr) == 1)
+	ft_argv_arrangement(argv, nbr, lst_of_nbr);
+	if (ft_double_check(lst_of_nbr, nbr) == 1)
 	{
-		free (lst_of_nbr);
+		ft_free_struct(lst_of_nbr);
 		write(1, "ERROR\n", 6);
 		exit (1);
 	}
-	return (lst_of_nbr);
 }

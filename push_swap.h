@@ -17,17 +17,17 @@
 # include <stdlib.h>
 # include "libft.h"
 
-
-typedef struct s_stack_node
+typedef struct s_stack
 {
-	struct s_stack_node *stack_A;
-	struct s_stack_node *stack_B;
-
-} t_stack_node;
+	int *stack_a;
+	int *stack_b;
+	int nbr_of_nbr;
+} t_stack;
 
 void	ft_verif_arg_if_ok(int argc, char **argv);
-int		*ft_parser(int argc, char **argv);
+void	ft_parser_init(int argc, char **argv, t_stack	*lst_of_nbr);
 void	ft_free(char **ptr);
-
+void	ft_free_struct(t_stack *lst_of_nbr);
+void	ft_init_a_b(int	nbr_of_nbr, t_stack *lst_of_nbr);
 
 #endif

@@ -14,9 +14,19 @@
 
 int	main(int argc, char **argv)
 {
-	int	*lst_of_nbr;
+	t_stack	*lst_of_nbr;
 
-	lst_of_nbr = ft_parser(argc, argv);
-	free(lst_of_nbr);
-	printf("\nfinif\n");
+	lst_of_nbr = (t_stack *)malloc(sizeof(t_stack));
+	if (!lst_of_nbr)
+		return (1);
+	ft_parser_init(argc, argv, lst_of_nbr);
+	int i = 0;
+												printf("nbr of nbr = %d\n", lst_of_nbr -> nbr_of_nbr);
+												while (i < (lst_of_nbr -> nbr_of_nbr))
+												{
+														printf("lst_of_nbr -> stack_a[%d] = %d\n ", i, lst_of_nbr -> stack_a[i]);
+														i++;
+												}
+												printf("fini\n");
+	ft_free_struct	(lst_of_nbr);
 }
