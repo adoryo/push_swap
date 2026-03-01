@@ -53,35 +53,32 @@ static size_t	ft_count_nbr_arg(char *s, char c)
 		nbr_mot++;
 	return (nbr_mot);
 }
-
-void	ft_argv_arrangement(char	**argv, int	nbr_of_nbr, t_stack *lst_of_nbr)
+int	ft_argv_arrangement(char	**argv, int	nbr_of_nbr, t_stack *lst_of_nbr)
 {
-	int		i;
-	char	**tmp;
-	int		j;
-	int		i_fin;
+	int			i;
+	char		**tmp;
+	int			j;
+	int			i_fin;
+	long long	res;
 
 	i_fin = 0;
 	i = 1;
-	ft_init_a_b(nbr_of_nbr, lst_of_nbr);
 	while (argv[i])
 	{
 		j = 0;
 		tmp = ft_split (argv[i++], ' ');
 		if (!tmp)
-		{
-			ft_free_struct(lst_of_nbr);
-			ft_free(tmp);
-			exit(1);
-		}
+			return (2);
 		while (tmp[j] && (i_fin < nbr_of_nbr))
 		{
-			lst_of_nbr -> stack_a[i_fin] = ft_atoi(tmp[j]);
-			i_fin++;
-			j++;
+			res = ft_atoi_long(tmp[j++]);
+			lst_of_nbr -> stack_a[i_fin++] = res;
 		}
 		ft_free(tmp);
+		if (res > 2147483647 || res < -2147483648)
+			return (1);
 	}
+	return (0);
 }
 
 int	ft_double_check(t_stack *lst_of_nbr, int nbr_of_nbr)
@@ -114,10 +111,11 @@ void	ft_parser_init(int argc, char **argv, t_stack	*lst_of_nbr)
 {
 	int		nbr;
 	int		i;
+	int		code;
 
 	i = 1;
 	nbr = 0;
-	if ((2 > argc ) || ( 2 == argc  && !argv[1][0]))
+	if ((2 > argc ) || ( 2 == argc  && !argv[1][0])) //idee faire une verificaiton que le nombre de nombre n'est pas superieur a int max, ptet chagner le type pout un ositif strict
 	{
 		write(1, "ERROR\n", 6);
 		exit(1);
@@ -126,11 +124,16 @@ void	ft_parser_init(int argc, char **argv, t_stack	*lst_of_nbr)
 		nbr += ft_count_nbr_arg(argv[i++], ' ');
 	lst_of_nbr -> nbr_of_nbr = nbr;
 	ft_verif_arg_if_ok(argc, argv);
-	ft_argv_arrangement(argv, nbr, lst_of_nbr);
-	if (ft_double_check(lst_of_nbr, nbr) == 1)
+	ft_init_a_b(nbr, lst_of_nbr);
+	code = ft_argv_arrangement(argv, nbr, lst_of_nbr);
+	if (code == 0)
+		code = ft_double_check(lst_of_nbr, nbr);
+	if (code == 1)
 	{
 		ft_free_struct(lst_of_nbr);
-		write(1, "ERROR\n", 6);
+		if ((code != 1 && nbr == 1) || code == 2)
+					exit (1);
+		write(1, "ERROX\n", 6);
 		exit (1);
 	}
 }

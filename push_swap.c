@@ -20,13 +20,25 @@ int	main(int argc, char **argv)
 	if (!lst_of_nbr)
 		return (1);
 	ft_parser_init(argc, argv, lst_of_nbr);
-	int i = 0;
+
+												int i = 0;
 												printf("nbr of nbr = %d\n", lst_of_nbr -> nbr_of_nbr);
 												while (i < (lst_of_nbr -> nbr_of_nbr))
 												{
-														printf("lst_of_nbr -> stack_a[%d] = %d\n ", i, lst_of_nbr -> stack_a[i]);
+														printf("lst_of_nbr -> stack_a[%d] = %d\n", i, lst_of_nbr -> stack_a[i]);
+														i++;
+												}
+												printf("\n\n\n");
+	sa(lst_of_nbr);
+												printf("apre sa\n");
+												i = 0;
+												while (i < (lst_of_nbr -> nbr_of_nbr))
+												{
+														printf("lst_of_nbr -> stack_a[%d] = %d\n", i, lst_of_nbr -> stack_a[i]);
 														i++;
 												}
 												printf("fini\n");
 	ft_free_struct	(lst_of_nbr);
 }
+
+// pas oubleir de clean le repo git a la fin

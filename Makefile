@@ -13,7 +13,7 @@
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SOURCE = push_swap.c push_swap_utils1.c ft_parser_swap.c
+SOURCE = push_swap.c push_swap_utils1.c ft_parser_swap.c push_swap_operations_1.c
 NAME = push_swap
 LIBFT_PATH = ./libft
 LIBFT = $(LIBFT_PATH)/libft.a

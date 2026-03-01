@@ -80,3 +80,27 @@ void	ft_init_a_b(int	nbr_of_nbr, t_stack *lst_of_nbr)
 	}
 }
 
+long long	ft_atoi_long(const char *nptr)
+{
+	long long 	sgn;
+	int			i;
+	long long	result;
+
+	result = 0;
+	i = 0;
+	sgn = 1;
+	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
+		i++;
+	if (nptr[i] == '-' || nptr[i] == '+')
+	{
+		if (nptr[i] == '-')
+			sgn = -1;
+		i++;
+	}
+	while (nptr[i] >= '0' && nptr[i] <= '9')
+	{
+		result = result * 10 + nptr[i] - 48;
+		i++;
+	}
+	return (result * sgn);
+}
