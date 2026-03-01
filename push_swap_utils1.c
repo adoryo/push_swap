@@ -40,7 +40,7 @@ int	ft_error_check(const char *nptr)
 	return (0);
 }
 
-void	ft_verif_arg_if_ok(int argc, char **argv)
+void	ft_verif_arg_if_ok(int argc, char **argv, t_stack *lst_of_nbr)
 {
 	int	i;
 
@@ -49,6 +49,7 @@ void	ft_verif_arg_if_ok(int argc, char **argv)
 	{
 		if (ft_error_check(argv[i]) == 1)
 		{
+			free(lst_of_nbr);
 			write(1, "ERROR\n", 6);
 			exit(1);
 		}
@@ -64,18 +65,20 @@ void	ft_free_struct(t_stack *lst_of_nbr)
 		return;
 }
 
-void	ft_init_a_b(int	nbr_of_nbr, t_stack *lst_of_nbr)
+void	ft_init_a_b(t_stack *lst_of_nbr)
 {
-	lst_of_nbr -> stack_a = (int *)malloc(sizeof(int) * (nbr_of_nbr));
+	lst_of_nbr -> stack_a = (int *)malloc(sizeof(int) * (lst_of_nbr -> nbr_of_nbr));
 	if (!lst_of_nbr -> stack_a)
 	{
 		free(lst_of_nbr);
 		exit(1);
 	}
-	lst_of_nbr -> stack_b = (int *)malloc(sizeof(int) * (nbr_of_nbr));
+	lst_of_nbr -> nbr_in_a = lst_of_nbr -> nbr_of_nbr;
+	lst_of_nbr -> stack_b = (int *)malloc(sizeof(int) * (lst_of_nbr -> nbr_of_nbr));
 	if (!lst_of_nbr -> stack_b)
 	{
-		ft_free_struct(lst_of_nbr);
+		free(lst_of_nbr -> stack_a);
+		free(lst_of_nbr);
 		exit(1);
 	}
 }

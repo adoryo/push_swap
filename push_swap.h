@@ -22,14 +22,26 @@ typedef struct s_stack
 	int *stack_a;
 	int *stack_b;
 	int nbr_of_nbr;
+	int nbr_in_b;
+	int nbr_in_a;
 } t_stack;
 
-void		ft_verif_arg_if_ok(int argc, char **argv);
+void		ft_verif_arg_if_ok(int argc, char **argv, t_stack *lst_of_nbr);
 void		ft_parser_init(int argc, char **argv, t_stack	*lst_of_nbr);
 void		ft_free(char **ptr);
 void		ft_free_struct(t_stack *lst_of_nbr);
-void		ft_init_a_b(int	nbr_of_nbr, t_stack *lst_of_nbr);
-void		sa(t_stack *lst_of_nbr);
+void		ft_init_a_b(t_stack *lst_of_nbr);
 long long	ft_atoi_long(const char *nptr);
+int			ft_argv_arrangement(char	**argv, t_stack *lst_of_nbr);
+void		sa(t_stack *lst_of_nbr, int mode);
+void		sb(t_stack *lst_of_nbr, int mode);
+void		ss(t_stack *lst_of_nbr);
+void		pb(t_stack *lst_of_nbr, int mode);
+void		pa(t_stack *lst_of_nbr, int mode);
+void		ra(t_stack *lst_of_nbr, int mode);
+void		rb(t_stack *lst_of_nbr, int mode);
+void		rr(t_stack *lst_of_nbr, int mode);
+void		rra(t_stack *lst_of_nbr, int mode);
+void		rrr(t_stack *lst_of_nbr, int mode);
 
 #endif

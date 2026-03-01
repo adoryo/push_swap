@@ -53,13 +53,15 @@ static size_t	ft_count_nbr_arg(char *s, char c)
 		nbr_mot++;
 	return (nbr_mot);
 }
-int	ft_argv_arrangement(char	**argv, int	nbr_of_nbr, t_stack *lst_of_nbr)
+
+int	ft_argv_arrangement(char	**argv, t_stack *lst_of_nbr)
 {
 	int			i;
 	char		**tmp;
 	int			j;
 	int			i_fin;
 	long long	res;
+
 
 	i_fin = 0;
 	i = 1;
@@ -68,20 +70,20 @@ int	ft_argv_arrangement(char	**argv, int	nbr_of_nbr, t_stack *lst_of_nbr)
 		j = 0;
 		tmp = ft_split (argv[i++], ' ');
 		if (!tmp)
-			return (2);
-		while (tmp[j] && (i_fin < nbr_of_nbr))
+			return (1);
+		while (tmp[j] && (i_fin < lst_of_nbr -> nbr_of_nbr))
 		{
 			res = ft_atoi_long(tmp[j++]);
+			if (res > 2147483647 || res < -2147483648)
+				return(ft_free(tmp), 1);
 			lst_of_nbr -> stack_a[i_fin++] = res;
 		}
 		ft_free(tmp);
-		if (res > 2147483647 || res < -2147483648)
-			return (1);
 	}
 	return (0);
 }
 
-int	ft_double_check(t_stack *lst_of_nbr, int nbr_of_nbr)
+int	ft_double_check(t_stack *lst_of_nbr)
 {
 	int	tmp;
 	int	j;
@@ -90,11 +92,11 @@ int	ft_double_check(t_stack *lst_of_nbr, int nbr_of_nbr)
 
 	code_error = 0;
 	k = 0;
-	while (k < nbr_of_nbr && (code_error == 0))
+	while (k < lst_of_nbr -> nbr_of_nbr && (code_error == 0))
 	{
 		j = 0;
 		tmp = lst_of_nbr -> stack_a[k];
-		while (j < nbr_of_nbr)
+		while (j < lst_of_nbr -> nbr_of_nbr)
 		{
 			if (lst_of_nbr -> stack_a[j] == tmp && (j != k))
 				code_error = 1;
@@ -109,31 +111,29 @@ int	ft_double_check(t_stack *lst_of_nbr, int nbr_of_nbr)
 
 void	ft_parser_init(int argc, char **argv, t_stack	*lst_of_nbr)
 {
-	int		nbr;
 	int		i;
 	int		code;
 
 	i = 1;
-	nbr = 0;
+	lst_of_nbr -> nbr_of_nbr = 0;
 	if ((2 > argc ) || ( 2 == argc  && !argv[1][0])) //idee faire une verificaiton que le nombre de nombre n'est pas superieur a int max, ptet chagner le type pout un ositif strict
 	{
 		write(1, "ERROR\n", 6);
 		exit(1);
 	}
 	while(argv[i])
-		nbr += ft_count_nbr_arg(argv[i++], ' ');
-	lst_of_nbr -> nbr_of_nbr = nbr;
-	ft_verif_arg_if_ok(argc, argv);
-	ft_init_a_b(nbr, lst_of_nbr);
-	code = ft_argv_arrangement(argv, nbr, lst_of_nbr);
+		lst_of_nbr -> nbr_of_nbr += ft_count_nbr_arg(argv[i++], ' ');
+	ft_verif_arg_if_ok(argc, argv, lst_of_nbr);
+	ft_init_a_b(lst_of_nbr);
+	code = ft_argv_arrangement(argv,lst_of_nbr);
 	if (code == 0)
-		code = ft_double_check(lst_of_nbr, nbr);
-	if (code == 1)
+		code = ft_double_check(lst_of_nbr);
+	if (code == 1 || lst_of_nbr -> nbr_of_nbr == 1)
 	{
 		ft_free_struct(lst_of_nbr);
-		if ((code != 1 && nbr == 1) || code == 2)
+		if ((code != 1 && lst_of_nbr -> nbr_of_nbr == 1) || code == 2)
 					exit (1);
-		write(1, "ERROX\n", 6);
+		write(1, "ERROR\n", 6);
 		exit (1);
 	}
 }

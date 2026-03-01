@@ -19,6 +19,7 @@ int	main(int argc, char **argv)
 	lst_of_nbr = (t_stack *)malloc(sizeof(t_stack));
 	if (!lst_of_nbr)
 		return (1);
+	lst_of_nbr -> nbr_in_b = 0;
 	ft_parser_init(argc, argv, lst_of_nbr);
 
 												int i = 0;
@@ -28,13 +29,26 @@ int	main(int argc, char **argv)
 														printf("lst_of_nbr -> stack_a[%d] = %d\n", i, lst_of_nbr -> stack_a[i]);
 														i++;
 												}
+												i = 0;
+												while (i < (lst_of_nbr -> nbr_of_nbr))
+												{
+														printf("lst_of_nbr -> stack_b[%d] = %d\n", i, lst_of_nbr -> stack_b[i]);
+														i++;
+												}
 												printf("\n\n\n");
-	sa(lst_of_nbr);
-												printf("apre sa\n");
+	rra(lst_of_nbr, 1);
+													printf("\n\n\n");
+
 												i = 0;
 												while (i < (lst_of_nbr -> nbr_of_nbr))
 												{
 														printf("lst_of_nbr -> stack_a[%d] = %d\n", i, lst_of_nbr -> stack_a[i]);
+														i++;
+												}
+												i = 0;
+												while (i < (lst_of_nbr -> nbr_of_nbr))
+												{
+														printf("lst_of_nbr -> stack_b[%d] = %d\n", i, lst_of_nbr -> stack_b[i]);
 														i++;
 												}
 												printf("fini\n");
