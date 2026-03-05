@@ -24,6 +24,7 @@ typedef struct s_stack
 	int nbr_of_nbr;
 	int nbr_in_b;
 	int nbr_in_a;
+	int nbr_of_move;
 } t_stack;
 
 void		ft_verif_arg_if_ok(int argc, char **argv, t_stack *lst_of_nbr);
@@ -42,6 +43,13 @@ void		ra(t_stack *lst_of_nbr, int mode);
 void		rb(t_stack *lst_of_nbr, int mode);
 void		rr(t_stack *lst_of_nbr, int mode);
 void		rra(t_stack *lst_of_nbr, int mode);
+void		rrb(t_stack *lst_of_nbr, int mode);
 void		rrr(t_stack *lst_of_nbr, int mode);
+int			ft_copy_sort(t_stack *lst_of_nbr);
+int			ft_sorted(t_stack *lst_of_nbr);
+void		ft_radixsort(t_stack *lst_of_nbr);
+int			ft_copy_grade(int *tmp,t_stack *lst_of_nbr);
+void		ft_nbr_of_move(int max, t_stack *lst_of_nbr);
+
 
 #endif

@@ -21,38 +21,18 @@ int	main(int argc, char **argv)
 		return (1);
 	lst_of_nbr -> nbr_in_b = 0;
 	ft_parser_init(argc, argv, lst_of_nbr);
-
-												int i = 0;
-												printf("nbr of nbr = %d\n", lst_of_nbr -> nbr_of_nbr);
-												while (i < (lst_of_nbr -> nbr_of_nbr))
-												{
-														printf("lst_of_nbr -> stack_a[%d] = %d\n", i, lst_of_nbr -> stack_a[i]);
-														i++;
-												}
-												i = 0;
-												while (i < (lst_of_nbr -> nbr_of_nbr))
-												{
-														printf("lst_of_nbr -> stack_b[%d] = %d\n", i, lst_of_nbr -> stack_b[i]);
-														i++;
-												}
-												printf("\n\n\n");
-	rra(lst_of_nbr, 1);
-													printf("\n\n\n");
-
-												i = 0;
-												while (i < (lst_of_nbr -> nbr_of_nbr))
-												{
-														printf("lst_of_nbr -> stack_a[%d] = %d\n", i, lst_of_nbr -> stack_a[i]);
-														i++;
-												}
-												i = 0;
-												while (i < (lst_of_nbr -> nbr_of_nbr))
-												{
-														printf("lst_of_nbr -> stack_b[%d] = %d\n", i, lst_of_nbr -> stack_b[i]);
-														i++;
-												}
-												printf("fini\n");
-	ft_free_struct	(lst_of_nbr);
+	if (ft_copy_sort(lst_of_nbr) == 1)
+		return (ft_free_struct(lst_of_nbr), 1);
+	else if (ft_sorted(lst_of_nbr) == 1)
+		return (ft_free_struct(lst_of_nbr), 0);
+	else if (lst_of_nbr -> nbr_of_nbr == 2)
+		sa(lst_of_nbr, 1);
+	else if (lst_of_nbr -> nbr_in_a == 3)// a coder
+		sort_three(stack);
+	else if (lst_of_nbr -> nbr_in_a <= 5) // a coder
+		sort_five(stack);
+	else
+		ft_radixsort(lst_of_nbr);
 }
 
 // pas oubleir de clean le repo git a la fin

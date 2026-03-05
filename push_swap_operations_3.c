@@ -18,3 +18,17 @@ void	rrr(t_stack *lst_of_nbr, int mode)
 	rrb(lst_of_nbr, 0);
 	write(1, "rrr\n", 4);
 }
+
+int	ft_sorted(t_stack *lst_of_nbr)
+{
+	int	i;
+
+	i = 0;
+	while (i < lst_of_nbr -> nbr_in_a - 1)
+	{
+		if (lst_of_nbr -> stack_a[i] > lst_of_nbr -> stack_a[i + 1])
+			return (0);
+		i++;
+	}
+	return (1);
+}

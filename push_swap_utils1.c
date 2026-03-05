@@ -50,7 +50,7 @@ void	ft_verif_arg_if_ok(int argc, char **argv, t_stack *lst_of_nbr)
 		if (ft_error_check(argv[i]) == 1)
 		{
 			free(lst_of_nbr);
-			write(1, "ERROR\n", 6);
+			write(2, "Error\n", 6);
 			exit(1);
 		}
 		i++;
