@@ -27,6 +27,7 @@ typedef struct s_stack
 	int nbr_of_move;
 } t_stack;
 
+void	sort_three(t_stack	*lst_of_nbr);
 void		ft_verif_arg_if_ok(int argc, char **argv, t_stack *lst_of_nbr);
 void		ft_parser_init(int argc, char **argv, t_stack	*lst_of_nbr);
 void		ft_free(char **ptr);
@@ -50,6 +51,5 @@ int			ft_sorted(t_stack *lst_of_nbr);
 void		ft_radixsort(t_stack *lst_of_nbr);
 int			ft_copy_grade(int *tmp,t_stack *lst_of_nbr);
 void		ft_nbr_of_move(int max, t_stack *lst_of_nbr);
-
 
 #endif

@@ -27,10 +27,10 @@ int	main(int argc, char **argv)
 		return (ft_free_struct(lst_of_nbr), 0);
 	else if (lst_of_nbr -> nbr_of_nbr == 2)
 		sa(lst_of_nbr, 1);
-	else if (lst_of_nbr -> nbr_in_a == 3)// a coder
-		sort_three(stack);
-	else if (lst_of_nbr -> nbr_in_a <= 5) // a coder
-		sort_five(stack);
+	else if (lst_of_nbr -> nbr_in_a == 3)
+		sort_three(lst_of_nbr);
+	// else if (lst_of_nbr -> nbr_in_a <= 5) // a coder
+	// 	sort_five(stack);
 	else
 		ft_radixsort(lst_of_nbr);
 }

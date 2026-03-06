@@ -14,7 +14,8 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 SOURCE = push_swap.c push_swap_utils1.c ft_parser_swap.c push_swap_operations_1.c \
- 			push_swap_operations_2.c push_swap_operations_3.c push_swap_radix_1.c
+ 			push_swap_operations_2.c push_swap_operations_3.c push_swap_radix_1.c \
+			push_swap_utils2.c
 NAME = push_swap
 LIBFT_PATH = ./libft
 LIBFT = $(LIBFT_PATH)/libft.a
@@ -26,14 +27,14 @@ $(NAME): $(LIBFT) $(SOURCE)
 	$(CC) $(SOURCE) $(INCLUDE) -L$(LIBFT_PATH) -lft -o $@
 
 $(LIBFT): FORCE
-	@make -C $(LIBFT_PATH) all
+	make -C $(LIBFT_PATH) all
 
 clean:
-	@make -C $(LIBFT_PATH) clean
+	make -C $(LIBFT_PATH) clean
 
 
 fclean: clean
-	@rm -rf $(NAME)
+	rm -rf $(NAME)
 
 re: fclean all
 

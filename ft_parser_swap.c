@@ -117,7 +117,11 @@ void	ft_parser_init(int argc, char **argv, t_stack	*lst_of_nbr)
 	i = 1;
 	lst_of_nbr -> nbr_of_nbr = 0;
 	if ((2 > argc ) || ( 2 == argc  && !argv[1][0])) //idee faire une verificaiton que le nombre de nombre n'est pas superieur a int max, ptet chagner le type pout un ositif strict
+	{
+		if  ( 2 == argc  && !argv[1][0])
+			write(2, "Error\n", 6);
 		exit(0);
+	}
 	while(argv[i])
 		lst_of_nbr -> nbr_of_nbr += ft_count_nbr_arg(argv[i++], ' ');
 	ft_verif_arg_if_ok(argc, argv, lst_of_nbr);
