@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parser_swap.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atrombel <atrombel@student.42lausanne.ch>  +#+  +:+       +#+        */
+/*   By: atrombel <atrombel@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/19 17:36:54 by atrombel          #+#    #+#             */
-/*   Updated: 2026/02/19 17:36:59 by atrombel         ###   ########.fr       */
+/*   Updated: 2026/03/06 15:35:02 by atrombel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,4 +130,5 @@ int	ft_parser_init(int argc, char **argv, t_stack	*lst_of_nbr)
 		write(2, "Error\n", 6);
 		return (1);
 	}
+	return (0);
 }
