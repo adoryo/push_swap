@@ -19,20 +19,21 @@ int	ft_error_check(const char *nptr)
 	i = 0;
 	if (!nptr[i])
 		return (1);
-	while(nptr[i])
+	while (nptr[i])
 	{
 		if (nptr[i] == '-' || nptr[i] == '+')
 		{
-			if ((nptr[i] == '-' || nptr[i] == '+') && (nptr[i - 1] >= '0' && nptr[i - 1] <= '9'))
-				return (1);// mettre write.. ADAPTER
+			if ((nptr[i] == '-' || nptr[i] == '+')
+				&& (nptr[i - 1] >= '0' && nptr[i - 1] <= '9'))
+				return (1);
 			i++;
-
 			if (!(nptr[i] >= '0' && nptr[i] <= '9'))
-				return (1);// mettre write.. ADAPTER
+				return (1);
 		}
 		while (nptr[i] >= '0' && nptr[i] <= '9')
 			i++;
-		if (nptr[i] && !((nptr[i] >= '0' && nptr[i] <= '9') || nptr[i] == ' '|| (nptr[i] == '-' || nptr[i] == '+') ))
+		if (nptr[i] && !((nptr[i] >= '0' && nptr[i] <= '9')
+				|| nptr[i] == ' ' || (nptr[i] == '-' || nptr[i] == '+')))
 			return (1);
 		if (nptr[i] == ' ')
 			i++;
@@ -59,33 +60,36 @@ void	ft_verif_arg_if_ok(int argc, char **argv, t_stack *lst_of_nbr)
 
 void	ft_free_struct(t_stack *lst_of_nbr)
 {
-		free (lst_of_nbr -> stack_a);
-		free (lst_of_nbr -> stack_b);
-		free (lst_of_nbr);
-		return;
+	free (lst_of_nbr -> stack_a);
+	free (lst_of_nbr -> stack_b);
+	free (lst_of_nbr);
+	return ;
 }
 
 void	ft_init_a_b(t_stack *lst_of_nbr)
 {
-	lst_of_nbr -> stack_a = (int *)malloc(sizeof(int) * (lst_of_nbr -> nbr_of_nbr));
+	lst_of_nbr -> stack_a = (int *)malloc(sizeof(int)
+			* (lst_of_nbr -> nbr_of_nbr));
 	if (!lst_of_nbr -> stack_a)
 	{
 		free(lst_of_nbr);
 		exit(1);
 	}
 	lst_of_nbr -> nbr_in_a = lst_of_nbr -> nbr_of_nbr;
-	lst_of_nbr -> stack_b = (int *)malloc(sizeof(int) * (lst_of_nbr -> nbr_of_nbr));
+	lst_of_nbr -> stack_b = (int *)malloc(sizeof(int)
+			* (lst_of_nbr -> nbr_of_nbr));
 	if (!lst_of_nbr -> stack_b)
 	{
 		free(lst_of_nbr -> stack_a);
 		free(lst_of_nbr);
 		exit(1);
 	}
+	lst_of_nbr -> nbr_in_b = 0;
 }
 
 long long	ft_atoi_long(const char *nptr)
 {
-	long long 	sgn;
+	long long	sgn;
 	int			i;
 	long long	result;
 

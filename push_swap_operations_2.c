@@ -19,7 +19,7 @@ void	ra(t_stack *lst_of_nbr, int mode)
 	int	tmp;
 
 	if (lst_of_nbr -> nbr_in_a == 0 || lst_of_nbr -> nbr_in_a == 1)
-		return;
+		return ;
 	tmp = lst_of_nbr -> stack_a[0];
 	j = 0;
 	i = lst_of_nbr -> nbr_in_a - 1;
@@ -41,7 +41,7 @@ void	rb(t_stack *lst_of_nbr, int mode)
 	int	tmp;
 
 	if (lst_of_nbr -> nbr_in_b == 0 || lst_of_nbr -> nbr_in_b == 1)
-		return;
+		return ;
 	tmp = lst_of_nbr -> stack_b[0];
 	j = 0;
 	i = lst_of_nbr -> nbr_in_b - 1;
@@ -58,7 +58,7 @@ void	rb(t_stack *lst_of_nbr, int mode)
 
 void	rr(t_stack *lst_of_nbr, int mode)
 {
- 	ra(lst_of_nbr, 0);
+	ra(lst_of_nbr, 0);
 	rb(lst_of_nbr, 0);
 	write(1, "rr\n", 3);
 }
@@ -69,8 +69,8 @@ void	rra(t_stack *lst_of_nbr, int mode)
 	int	j;
 	int	tmp;
 
-	if (lst_of_nbr -> nbr_in_a == 0 || lst_of_nbr -> nbr_in_a == 1)// rajouter a ra et rb aussi et rrb la seconde codnityion ?
-			return;
+	if (lst_of_nbr -> nbr_in_a == 0 || lst_of_nbr -> nbr_in_a == 1)
+		return ;
 	tmp = lst_of_nbr -> stack_a[lst_of_nbr -> nbr_in_a - 1];
 	j = lst_of_nbr -> nbr_in_a - 1;
 	i = 0;
@@ -91,8 +91,8 @@ void	rrb(t_stack *lst_of_nbr, int mode)
 	int	j;
 	int	tmp;
 
-	if (lst_of_nbr -> nbr_in_b == 0 || lst_of_nbr -> nbr_in_b == 1)// rajouter a ra et rb aussi et rrb la seconde codnityion ?
-			return;
+	if (lst_of_nbr -> nbr_in_b == 0 || lst_of_nbr -> nbr_in_b == 1)
+		return ;
 	tmp = lst_of_nbr -> stack_b[lst_of_nbr -> nbr_in_b - 1];
 	j = lst_of_nbr -> nbr_in_b - 1;
 	i = 0;

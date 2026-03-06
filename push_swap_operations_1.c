@@ -12,12 +12,12 @@
 
 #include "push_swap.h"
 
-void	sa(t_stack *lst_of_nbr, int	mode)
+void	sa(t_stack *lst_of_nbr, int mode)
 {
 	int	tmp;
 
 	if (lst_of_nbr -> nbr_in_a == 0 || lst_of_nbr -> nbr_in_a == 1)
-		return;
+		return ;
 	tmp = lst_of_nbr -> stack_a[0];
 	lst_of_nbr -> stack_a[0] = lst_of_nbr -> stack_a[1];
 	lst_of_nbr -> stack_a[1] = tmp;
@@ -31,7 +31,7 @@ void	sb(t_stack *lst_of_nbr, int mode)
 
 	tmp = 0;
 	if (lst_of_nbr -> nbr_in_b == 0 || lst_of_nbr -> nbr_in_b == 1)
-		return;
+		return ;
 	if (lst_of_nbr -> nbr_in_b > 1)
 	{
 		tmp = lst_of_nbr -> stack_b[0];
@@ -41,8 +41,7 @@ void	sb(t_stack *lst_of_nbr, int mode)
 			write(1, "sb\n", 3);
 	}
 	else
-		return;
-	// gerer le cas ou il y a qun seul element aussi pour sa
+		return ;
 }
 
 void	ss(t_stack *lst_of_nbr)
@@ -58,7 +57,7 @@ void	pb(t_stack *lst_of_nbr, int mode)
 	int	j;
 
 	if (lst_of_nbr -> nbr_in_a == 0)
-		return;
+		return ;
 	i = lst_of_nbr -> nbr_in_b - 1;
 	while (0 <= i)
 	{
@@ -70,7 +69,7 @@ void	pb(t_stack *lst_of_nbr, int mode)
 	lst_of_nbr -> nbr_in_a--;
 	i = 0;
 	j = 0;
-	while(i < lst_of_nbr -> nbr_in_a)
+	while (i < lst_of_nbr -> nbr_in_a)
 	{
 		lst_of_nbr -> stack_a[j] = lst_of_nbr -> stack_a[j + 1];
 		i++;
@@ -86,7 +85,7 @@ void	pa(t_stack *lst_of_nbr, int mode)
 	int	j;
 
 	if (lst_of_nbr -> nbr_in_b == 0)
-		return;
+		return ;
 	i = lst_of_nbr -> nbr_in_a - 1;
 	while (0 <= i)
 	{
@@ -98,7 +97,7 @@ void	pa(t_stack *lst_of_nbr, int mode)
 	lst_of_nbr -> nbr_in_b--;
 	i = 0;
 	j = 0;
-	while(i < lst_of_nbr -> nbr_in_b)
+	while (i < lst_of_nbr -> nbr_in_b)
 	{
 		lst_of_nbr -> stack_b[j] = lst_of_nbr -> stack_b[j + 1];
 		i++;

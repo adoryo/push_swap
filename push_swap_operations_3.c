@@ -14,7 +14,7 @@
 
 void	rrr(t_stack *lst_of_nbr, int mode)
 {
- 	rra(lst_of_nbr, 0);
+	rra(lst_of_nbr, 0);
 	rrb(lst_of_nbr, 0);
 	write(1, "rrr\n", 4);
 }
